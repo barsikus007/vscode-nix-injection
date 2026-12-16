@@ -83,7 +83,9 @@
           "meta.embedded.block.diff": "diff",
           "meta.embedded.block.makefile": "makefile",
           "meta.embedded.block.ini": "ini",
-          "meta.embedded.block.kdl": "kdl"
+          "meta.embedded.block.kdl": "kdl",
+          "meta.embedded.block.alloy": "alloy",
+          "meta.embedded.block.lisp": "lisp"
         }
       }
     ]
