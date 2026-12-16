@@ -30,13 +30,13 @@ const BEGIN_CAPS = {
 const END_CAPS = {
   1: { name: "punctuation.definition.string.end.nix" },
 };
-const MULTI_END = "^([ \\t]*'')(?![\\$'\\\\}])";
+const MULTI_END = "^([ \\t]*'')(?!['$\\\\}]|\\)\\s*\\{)";
 const DOUBLE_END = '(?<!\\\\)(")';
 
 const makeMultiPatterns = (scope, key) => [
   {
     begin: "(^|\\G)",
-    while: "(^|\\G)(?![ \\t]*''(?!['$\\\\}]))",
+    while: "(^|\\G)(?![ \\t]*''(?!['$\\\\}]|\\)\\s*\\{))",
     contentName: `meta.embedded.block.${key}`,
     patterns: [{ include: scope }],
   },
@@ -249,8 +249,16 @@ function addFuncRegion(repoKey, func, innerRules) {
   patterns.push({ include: `#${repoKey}` });
 }
 
-addFuncRegion("nixostest-region", "nixosTest|runTest", addRegionAttrRules("testscript", "python", "testScript"));
-addFuncRegion("wshapp-region", "writeShellApplication", addRegionAttrRules("wsh-text", "shell", "text"));
+addFuncRegion(
+  "nixostest-region",
+  "nixosTest|runTest",
+  addRegionAttrRules("testscript", "python", "testScript"),
+);
+addFuncRegion(
+  "wshapp-region",
+  "writeShellApplication",
+  addRegionAttrRules("wsh-text", "shell", "text"),
+);
 
 // home-manager neovim plugin spec: opens on type = "lua" inside a base-owned
 // attrset and closes zero-width before its }, which stays with the base

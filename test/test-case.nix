@@ -25,6 +25,14 @@
     ''}
     echo "end"
   '';
+  shellInterpolatedParen = /* shell */ ''
+    ${lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (n: v: ''
+        echo "${v}"
+      '') { foo = "bar"; }
+    )}
+    echo "end"
+  '';
   sqlQuery = /* sql */ "SELECT * FROM users WHERE id = $1";
   regularCommentedString # nothing here
     = "nothing here too";
